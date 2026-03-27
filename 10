@@ -1,0 +1,105 @@
+#include <iostream>
+#include <stdlib.h>
+#include <cstdlib>
+#include <ctime>
+
+using namespace std;
+
+int main()
+{
+    srand(time(0));
+    setlocale(LC_ALL, "Rus");
+
+    int menu;
+
+    while (true) {
+        cout << "Угадай число" << endl;
+        cout << "1. Начать игру" << endl;
+        cout << "2. Выйти" << endl;
+        cout << "Выберите: ";
+        cin >> menu;
+
+        if (menu == 2) {
+            cout << "Выход..." << endl;
+            break;
+        }
+
+        if (menu != 1) {
+            cout << "Неверный выбор!" << endl;
+            continue;
+        }
+
+        int num1, num2, num3;
+        num1 = rand() % 10 + 1;
+
+        do {
+            num2 = rand() % 10 + 1;
+        } while (num2 == num1);
+
+        do {
+            num3 = rand() % 10 + 1;
+        } while (num3 == num1 || num3 == num2);
+
+        int attempts = 5;
+        int guessed = 0;
+        bool guessed1 = false, guessed2 = false, guessed3 = false;
+
+        cout << "\n Игра началась" << endl;
+
+        while (attempts > 0 && guessed < 3) {
+            
+            cout << "[+] Угадано: " << guessed << "/3" << endl;
+            cout << "[+] Попыток: " << attempts << endl;
+
+            int userGuess;
+            cout << "[>] Введите число: ";
+            cin >> userGuess;
+
+            if (userGuess < 1 || userGuess > 10) {
+                cout << "Ошибка! Число должно быть от 1 до 10" << endl;
+                continue;
+            }
+
+            bool found = false;
+
+            if (!guessed1 && userGuess == num1) {
+                guessed1 = true;
+                found = true;
+                guessed++;
+            }
+            if (!guessed2 && userGuess == num2) {
+                guessed2 = true;
+                found = true;
+                guessed++;
+            }
+            if (!guessed3 && userGuess == num3) {
+                guessed3 = true;
+                found = true;
+                guessed++;
+            }
+
+            if (found) {
+                cout << "[+] Угадали!" << endl;
+            }
+            else {
+                cout << "[-] Не угадали!" << endl;
+            }
+
+            attempts--;
+            cout << endl;
+        }
+
+        if (guessed == 3) {
+            cout << "Победа" << endl;
+        }
+        else {
+            cout << "Проигрыш" << endl;
+            cout << "Загаданные числа: " << num1 << " " << num2 << " " << num3 << endl;
+        }
+
+        cout << endl;
+
+
+    }
+    return 0;
+}
